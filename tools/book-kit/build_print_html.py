@@ -109,9 +109,10 @@ def rewrite_section_html(
         if attr == "href" and target.endswith(".html"):
             anchor = anchor_map.get(target)
             if anchor:
-                fragment = f"#{anchor}"
                 if parts.fragment:
-                    fragment = f"{fragment}-{parts.fragment}"
+                    fragment = f"#{parts.fragment}"
+                else:
+                    fragment = f"#{anchor}"
                 return f'{attr}="{fragment}"'
 
         rebased = rebase_local_url(url, book_dir=book_dir, output_parent=output_parent)
