@@ -9,6 +9,7 @@ from book_meta import (
     normalize_readme,
     replace_top_heading_with_latex,
     resolve_book_dir,
+    resolve_build_dir,
     resolve_source_dir,
     short_title_for_path,
     strip_local_file_links,
@@ -46,7 +47,7 @@ def main() -> None:
     locale = sys.argv[2] if len(sys.argv) > 2 else None
     meta = load_meta(book_dir, locale)
     source_dir = resolve_source_dir(book_dir, locale)
-    output = book_dir / "_book" / "book.md"
+    output = resolve_build_dir(book_dir, locale) / "book.md"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(build_book(book_dir, meta, source_dir), encoding="utf-8")
     print(output)
