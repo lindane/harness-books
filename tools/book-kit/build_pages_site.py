@@ -1669,7 +1669,7 @@ def inject_book_social_meta(
                 eyebrow=book["kicker"] or "Harness Books",
                 title=page_title,
                 subtitle=book["title"],
-                footer="HARNESS BOOKS / ZEN EDITION",
+                footer=locale_config(book["locale"])["og_footer_book"],
                 accent_mode="single" if book["slug"] == "book1-claude-code" else "split",
             ),
         )
