@@ -12,6 +12,7 @@ from book_meta import (
     load_meta,
     release_display_items,
     resolve_book_dir,
+    resolve_build_dir,
     resolve_source_dir,
 )
 from build_pandoc_book import build_book
@@ -256,7 +257,7 @@ def main() -> None:
     if args.clean_generated:
         regenerate_diagrams(book_dir)
 
-    book_output_dir = book_dir / "_book"
+    book_output_dir = resolve_build_dir(book_dir, args.locale)
     output_name = meta["outputs"].get("pdf") or meta["outputs"]["book_pdf"]
     output = book_dir / output_name
     output.parent.mkdir(parents=True, exist_ok=True)
