@@ -143,10 +143,6 @@ def escape_latex(text: str) -> str:
 def derive_short_title(title: str) -> str:
     title = strip_markdown_formatting(title).strip()
 
-    for separator in ("：", ":"):
-        if separator in title:
-            return title.split(separator, 1)[0].strip()
-
     for pattern in (CHAPTER_PREFIX_RE, APPENDIX_PREFIX_RE):
         match = pattern.match(title)
         if match:
@@ -163,6 +159,10 @@ def derive_short_title(title: str) -> str:
                 if separator in rest:
                     return f"{prefix} {rest.split(separator, 1)[0].strip()}".strip()
             return title
+
+    for separator in ("：", ":"):
+        if separator in title:
+            return title.split(separator, 1)[0].strip()
 
     return title
 
